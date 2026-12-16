@@ -11,7 +11,7 @@
 | STT | Họ và Tên | MSSV | Phần phụ trách | Đóng góp |
 |-----|-----------|------|----------------|----------|
 | 1 | Phạm Minh Đức | B23DCCN185 | Tầng mạng và tài khoản (UC01–04, UC35, UC36) | 25% |
-| 2 | Nguyễn Trung Đức | B23DCCN171 | Sảnh và ghép trận (UC05–13) | 25% |
+| 2 | Lê Trung Đức | B23DCCN171 | Sảnh và ghép trận (UC05–13) | 25% |
 | 3 | Đại Đức Hiếu | B23DCCN297 | Trận đấu và trọng tài (UC14–22) | 25% |
 | 4 | Lê Tiến Sang | B23DCCN710 | Dữ liệu, người xem và quản trị (UC23–34, UC37) | 25% |
 
