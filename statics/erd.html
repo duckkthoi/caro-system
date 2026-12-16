@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #ffffff; font-family: "Segoe UI", Arial, sans-serif; }
+  svg { display: block; }
+  .entity { fill: #ffffff; stroke: #2e7d32; stroke-width: 1.5; }
+  .head { fill: #eef8f0; stroke: #2e7d32; stroke-width: 1.5; }
+  .row { stroke: #e5e7eb; stroke-width: 1; }
+  .title { font-size: 20px; font-weight: 700; fill: #1f2328; }
+  .h { font-size: 16px; font-weight: 700; fill: #1f2328; }
+  .col { font-size: 13px; fill: #1f2328; }
+  .type { font-size: 12px; fill: #6b7280; }
+  .pk { font-size: 11px; font-weight: 700; fill: #b45309; }
+  .fk { font-size: 11px; font-weight: 700; fill: #2563eb; }
+  .uk { font-size: 11px; font-weight: 700; fill: #7c3aed; }
+  .new { font-size: 11px; fill: #2e7d32; }
+  .s { font-size: 12px; fill: #6b7280; }
+  .t { font-size: 13px; fill: #374151; }
+  .rel { stroke: #4b5563; stroke-width: 1.6; fill: none; }
+  .one { marker-start: url(#one); }
+  .zeroOne { marker-start: url(#zeroOne); }
+  .many { marker-end: url(#zeroMany); }
+  .note { fill: #f7f8fa; stroke: #d5d9e0; }
+</style>
+</head>
+<body>
+<svg width="1400" height="880" viewBox="0 0 1400 880" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Markers are drawn for a line arriving at the entity from the left; auto-start-reverse flips them for line starts. -->
+    <marker id="one" viewBox="0 0 24 12" refX="24" refY="6" markerWidth="24" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M14 0 V12 M19 0 V12" stroke="#4b5563" stroke-width="1.6"/>
+    </marker>
+    <marker id="zeroOne" viewBox="0 0 24 12" refX="24" refY="6" markerWidth="24" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <circle cx="9" cy="6" r="4" fill="#ffffff" stroke="#4b5563" stroke-width="1.6"/>
+      <path d="M19 0 V12" stroke="#4b5563" stroke-width="1.6"/>
+    </marker>
+    <marker id="zeroMany" viewBox="0 0 24 12" refX="24" refY="6" markerWidth="24" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <circle cx="6" cy="6" r="4" fill="#ffffff" stroke="#4b5563" stroke-width="1.6"/>
+      <path d="M12 6 L24 0 M12 6 L24 12 M12 6 H24" stroke="#4b5563" stroke-width="1.6" fill="none"/>
+    </marker>
+  </defs>
+
+  <text x="40" y="44" class="title">Caro Online · Sơ đồ thực thể – liên kết (ERD)</text>
+  <text x="40" y="68" class="s">PostgreSQL 17, schema do Flyway quản lý (V1__init, V2__match_rules, V3__agreed_draw). Chỉ lưu tài khoản và các trận đã kết thúc.</text>
+
+  <!-- ===== users ===== -->
+  <rect x="40" y="120" width="380" height="260" rx="10" class="entity"/>
+  <path d="M40 164 V130 a10 10 0 0 1 10 -10 H410 a10 10 0 0 1 10 10 V164 Z" class="head"/>
+  <text x="56" y="148" class="h">users</text>
+  <text x="404" y="148" class="s" text-anchor="end">tài khoản người chơi / admin</text>
+  <g>
+    <text x="56" y="182" class="pk">PK</text><text x="92" y="182" class="col">id</text><text x="404" y="182" class="type" text-anchor="end">BIGINT identity</text>
+    <line x1="40" y1="190" x2="420" y2="190" class="row"/>
+    <text x="56" y="208" class="uk">UK</text><text x="92" y="208" class="col">username</text><text x="404" y="208" class="type" text-anchor="end">VARCHAR(20)</text>
+    <line x1="40" y1="216" x2="420" y2="216" class="row"/>
+    <text x="92" y="234" class="col">password_hash</text><text x="404" y="234" class="type" text-anchor="end">VARCHAR(100) · BCrypt</text>
+    <line x1="40" y1="242" x2="420" y2="242" class="row"/>
+    <text x="92" y="260" class="col">display_name</text><text x="404" y="260" class="type" text-anchor="end">VARCHAR(30)</text>
+    <line x1="40" y1="268" x2="420" y2="268" class="row"/>
+    <text x="92" y="286" class="col">role</text><text x="404" y="286" class="type" text-anchor="end">VARCHAR(10) · PLAYER | ADMIN</text>
+    <line x1="40" y1="294" x2="420" y2="294" class="row"/>
+    <text x="92" y="312" class="col">status</text><text x="404" y="312" class="type" text-anchor="end">VARCHAR(10) · ACTIVE | LOCKED</text>
+    <line x1="40" y1="320" x2="420" y2="320" class="row"/>
+    <text x="92" y="338" class="col">rating</text><text x="404" y="338" class="type" text-anchor="end">INT · mặc định 1000</text>
+    <line x1="40" y1="346" x2="420" y2="346" class="row"/>
+    <text x="92" y="364" class="col">created_at</text><text x="404" y="364" class="type" text-anchor="end">TIMESTAMPTZ</text>
+  </g>
+
+  <!-- ===== matches ===== -->
+  <rect x="530" y="120" width="400" height="390" rx="10" class="entity"/>
+  <path d="M530 164 V130 a10 10 0 0 1 10 -10 H920 a10 10 0 0 1 10 10 V164 Z" class="head"/>
+  <text x="546" y="148" class="h">matches</text>
+  <text x="914" y="148" class="s" text-anchor="end">mỗi trận đã kết thúc một dòng</text>
+  <g>
+    <text x="546" y="182" class="pk">PK</text><text x="582" y="182" class="col">id</text><text x="914" y="182" class="type" text-anchor="end">UUID · id trận trong RAM</text>
+    <line x1="530" y1="190" x2="930" y2="190" class="row"/>
+    <text x="582" y="208" class="col">room_id</text><text x="914" y="208" class="type" text-anchor="end">VARCHAR(20)</text>
+    <line x1="530" y1="216" x2="930" y2="216" class="row"/>
+    <text x="546" y="234" class="fk">FK</text><text x="582" y="234" class="col">player_x_id</text><text x="914" y="234" class="type" text-anchor="end">BIGINT → users.id</text>
+    <line x1="530" y1="242" x2="930" y2="242" class="row"/>
+    <text x="546" y="260" class="fk">FK</text><text x="582" y="260" class="col">player_o_id</text><text x="914" y="260" class="type" text-anchor="end">BIGINT → users.id</text>
+    <line x1="530" y1="268" x2="930" y2="268" class="row"/>
+    <text x="546" y="286" class="fk">FK</text><text x="582" y="286" class="col">winner_id</text><text x="914" y="286" class="type" text-anchor="end">BIGINT NULL → users.id</text>
+    <line x1="530" y1="294" x2="930" y2="294" class="row"/>
+    <text x="582" y="312" class="col">result</text><text x="914" y="312" class="type" text-anchor="end">VARCHAR(10) · CHECK</text>
+    <line x1="530" y1="320" x2="930" y2="320" class="row"/>
+    <text x="582" y="338" class="col">end_reason</text><text x="914" y="338" class="type" text-anchor="end">VARCHAR(20) · CHECK</text>
+    <line x1="530" y1="346" x2="930" y2="346" class="row"/>
+    <text x="582" y="364" class="col">rating_change_x</text><text x="914" y="364" class="type" text-anchor="end">INT · mặc định 0</text>
+    <line x1="530" y1="372" x2="930" y2="372" class="row"/>
+    <text x="582" y="390" class="col">rating_change_o</text><text x="914" y="390" class="type" text-anchor="end">INT · mặc định 0</text>
+    <line x1="530" y1="398" x2="930" y2="398" class="row"/>
+    <text x="582" y="416" class="col">total_moves</text><text x="914" y="416" class="type" text-anchor="end">INT</text>
+    <line x1="530" y1="424" x2="930" y2="424" class="row"/>
+    <text x="582" y="442" class="col">block_two_ends</text><text x="700" y="442" class="new">(V2)</text><text x="914" y="442" class="type" text-anchor="end">BOOLEAN · mặc định FALSE</text>
+    <line x1="530" y1="450" x2="930" y2="450" class="row"/>
+    <text x="582" y="468" class="col">started_at</text><text x="914" y="468" class="type" text-anchor="end">TIMESTAMPTZ</text>
+    <line x1="530" y1="476" x2="930" y2="476" class="row"/>
+    <text x="582" y="494" class="col">ended_at</text><text x="914" y="494" class="type" text-anchor="end">TIMESTAMPTZ</text>
+  </g>
+
+  <!-- ===== match_moves ===== -->
+  <rect x="1040" y="120" width="320" height="208" rx="10" class="entity"/>
+  <path d="M1040 164 V130 a10 10 0 0 1 10 -10 H1350 a10 10 0 0 1 10 10 V164 Z" class="head"/>
+  <text x="1056" y="148" class="h">match_moves</text>
+  <text x="1344" y="148" class="s" text-anchor="end">nước đi, dùng để replay</text>
+  <g>
+    <text x="1056" y="182" class="pk">PK</text><text x="1076" y="182" class="fk">FK</text><text x="1100" y="182" class="col">match_id</text><text x="1344" y="182" class="type" text-anchor="end">UUID → matches.id</text>
+    <line x1="1040" y1="190" x2="1360" y2="190" class="row"/>
+    <text x="1056" y="208" class="pk">PK</text><text x="1100" y="208" class="col">move_no</text><text x="1344" y="208" class="type" text-anchor="end">INT</text>
+    <line x1="1040" y1="216" x2="1360" y2="216" class="row"/>
+    <text x="1056" y="234" class="fk">FK</text><text x="1100" y="234" class="col">player_id</text><text x="1344" y="234" class="type" text-anchor="end">BIGINT → users.id</text>
+    <line x1="1040" y1="242" x2="1360" y2="242" class="row"/>
+    <text x="1100" y="260" class="col">x</text><text x="1344" y="260" class="type" text-anchor="end">INT · cột 0–14</text>
+    <line x1="1040" y1="268" x2="1360" y2="268" class="row"/>
+    <text x="1100" y="286" class="col">y</text><text x="1344" y="286" class="type" text-anchor="end">INT · hàng 0–14</text>
+    <line x1="1040" y1="294" x2="1360" y2="294" class="row"/>
+    <text x="1100" y="312" class="col">played_at</text><text x="1344" y="312" class="type" text-anchor="end">TIMESTAMPTZ</text>
+  </g>
+
+  <!-- ===== relationships ===== -->
+  <!-- users 1 — 0..* matches (player_x_id, player_o_id) -->
+  <path d="M420 150 H500 V229 H530" class="rel one many"/>
+  <path d="M420 177 H485 V255 H530" class="rel one many"/>
+  <!-- users 0..1 — 0..* matches (winner_id, NULL on draw/abort) -->
+  <path d="M420 204 H470 V281 H530" class="rel zeroOne many"/>
+  <!-- matches 1 — 0..* match_moves (ON DELETE CASCADE) -->
+  <path d="M930 177 H1040" class="rel one many"/>
+  <text x="985" y="168" class="s" text-anchor="middle">CASCADE</text>
+  <!-- users 1 — 0..* match_moves (player_id) -->
+  <path d="M230 380 V580 H1200 V328" class="rel one many"/>
+  <text x="715" y="572" class="s" text-anchor="middle">player_id: người đi nước này</text>
+
+  <!-- ===== notes ===== -->
+  <rect x="40" y="620" width="1320" height="220" rx="10" class="note"/>
+  <text x="60" y="648" class="h">Ghi chú</text>
+  <text x="60" y="676" class="t">• result ∈ { X_WIN, O_WIN, DRAW, ABORTED }; winner_id NULL khi hòa hoặc hủy.</text>
+  <text x="60" y="700" class="t">• end_reason ∈ { FIVE_IN_ROW, BOARD_FULL, RESIGN, TIMEOUT, DISCONNECT, BOTH_DISCONNECTED, AGREED }   (AGREED thêm ở V3).</text>
+  <text x="60" y="724" class="t">• matches.id là id trận trong RAM nên một trận không thể ghi hai lần; match_moves có khóa chính ghép (match_id, move_no).</text>
+  <text x="60" y="748" class="t">• Index: matches(player_x_id, ended_at), matches(player_o_id, ended_at), matches(ended_at) cho lịch sử và thống kê.</text>
+  <text x="60" y="772" class="t">• Phòng, hàng chờ, lời mời, danh sách online chỉ nằm trong RAM. Trận đấu với bot không được lưu và không tính Elo.</text>
+
+  <!-- legend -->
+  <text x="60" y="812" class="s">Ký hiệu:</text>
+  <path d="M120 808 H180" class="rel one"/><text x="190" y="812" class="s">đúng một</text>
+  <path d="M270 808 H330" class="rel zeroOne"/><text x="340" y="812" class="s">không hoặc một</text>
+  <path d="M460 808 H520" class="rel many"/><text x="530" y="812" class="s">không hoặc nhiều</text>
+  <text x="680" y="812" class="pk">PK</text><text x="700" y="812" class="s">khóa chính</text>
+  <text x="780" y="812" class="fk">FK</text><text x="800" y="812" class="s">khóa ngoại</text>
+  <text x="880" y="812" class="uk">UK</text><text x="900" y="812" class="s">duy nhất</text>
+</svg>
+</body>
+</html>

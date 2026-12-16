@@ -8,13 +8,15 @@
 
 ## 🧑‍💻 THÔNG TIN NHÓM
 
-| STT | Họ và Tên | MSSV | Email | Đóng góp |
-|-----|-----------|------|-------|----------|
-| 1 | Nguyễn Văn A | 20IT001 | a@example.com | ... |
-| 2 | Trần Thị B | 20IT002 | b@example.com | ... |
-| 3 | Lê Văn C | 20IT003 | c@example.com | ... |
+| STT | Họ và Tên | MSSV | Phần phụ trách | Đóng góp |
+|-----|-----------|------|----------------|----------|
+| 1 | Phạm Minh Đức | B23DCCN185 | Tầng mạng và tài khoản (UC01–04, UC35, UC36) | 25% |
+| 2 | Nguyễn Trung Đức | B23DCCN171 | Sảnh và ghép trận (UC05–13) | 25% |
+| 3 | Đại Đức Hiếu | B23DCCN297 | Trận đấu và trọng tài (UC14–22) | 25% |
+| 4 | Lê Tiến Sang | B23DCCN710 | Dữ liệu, người xem và quản trị (UC23–34, UC37) | 25% |
 
-**Tên nhóm:** Nhóm 01 – Lập trình mạng
+**Tên nhóm:** Nhóm 21 – Lập trình mạng
+**Giảng viên hướng dẫn:** TS. Nguyễn Quốc Huy
 **Chủ đề đã đăng ký:** Hệ thống thi đấu cờ ca rô trực tuyến sử dụng mô hình Client–Server
 
 ---
